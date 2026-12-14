@@ -401,6 +401,10 @@ export function createApp(bindings = {}) {
         }
     });
 
+    app.on(['GET', 'HEAD'], '/healthz', (c) =>
+        c.text('ok', 200, { 'Cache-Control': 'public, max-age=60' })
+    );
+
     app.get('/favicon.ico', async (c) => {
         if (!runtime.assetFetcher) {
             return c.notFound();
